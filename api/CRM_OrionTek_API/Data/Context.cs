@@ -3,15 +3,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CRM_OrionTek_API.Data
 {
-    public class Context : DbContext
+    public class Context(DbContextOptions<Context> options) : DbContext(options)
     {
-        public Context(DbContextOptions<Context> options)
-        : base(options)
-        { }
-     
         public DbSet<Client> Client { get; set; }
         public DbSet<Location> Location { get; set; }
 
+        public DbSet<AbsoluteLocation> AbsoluteLocation { get; set; }
         public DbSet<Country> Country { get; set; }
 
         public DbSet<Sector> Sector { get; set; }

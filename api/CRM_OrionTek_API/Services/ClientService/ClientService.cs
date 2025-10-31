@@ -9,6 +9,7 @@ namespace CRM_OrionTek_API.Services.ClientService
         private readonly Context _context;
         private readonly IConfiguration _config;
 
+
         public ClientService(Context context, IConfiguration config)
         {
             _context = context;

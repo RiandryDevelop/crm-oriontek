@@ -1,7 +1,9 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\api",
+    "\\api\\CRM_OrionTek_API"
   ],
-  "SelectedNode": "\\CRM_OrionTek_API.sln",
+  "SelectedNode": "\\api\\CRM_OrionTek_API\\CRM_OrionTek_API.sln",
   "PreviewInSolutionExplorer": false
 }

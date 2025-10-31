@@ -15,7 +15,7 @@ namespace CRM_OrionTek_API.Models
         public required int CountryId { get; set; }
         public Country? Country { get; set; }
 
-        [Column("provinceId")]
+        [Column("ProvinceId")]
         public required int ProvinceId { get; set; }
         public Province? Province { get; set; }
         
@@ -28,9 +28,13 @@ namespace CRM_OrionTek_API.Models
         public required int DistrictId { get; set; }
         public District? District { get; set; }
         
-        [Column("sectorId")]
+        [Column("SectorId")]
         public required int SectorId { get; set; }
         public Sector? Sector { get; set; }
+
+        [Column("AbsoluteLocation")]
+        public int? AbsoluteLocationId { get; set; }
+        public AbsoluteLocation? AbsoluteLocation { get; set; }
 
         public DateTime CreateDate { get; set; }
         public DateTime UpdateDate { get; set; }

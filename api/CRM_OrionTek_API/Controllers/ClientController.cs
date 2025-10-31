@@ -1,19 +1,17 @@
-﻿using CRM_OrionTek_API.DTO;
+﻿using AutoMapper;
+using CRM_OrionTek_API.DTO;
 using CRM_OrionTek_API.Models;
 using CRM_OrionTek_API.Services.ClientService;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MeditodApi.Controllers
+namespace CRM_OrionTek_API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ClientController : ControllerBase
+    public class ClientController(IClient client, IMapper mapper) : ControllerBase
     {
-        private readonly IClient _client;
-        public ClientController(IClient client)
-        {
-            _client = client;
-        }
+        private readonly IClient _client = client;
+        private readonly IMapper _mapper = mapper;
 
         [HttpGet("GetClientPaginate")]
         public async Task<IActionResult> GetPaginate([FromQuery] int page, int size, string? queryData)
@@ -51,6 +49,7 @@ namespace MeditodApi.Controllers
                     return BadRequest(new { message = "The model is not valid" });
                 }
 
+                //var client = _mapper.Map<Client>(clientDto);
                 var client = new Client
                 {
                     ClientName = clientDto.Name,
@@ -95,8 +94,8 @@ namespace MeditodApi.Controllers
                         MunicipalityId = location.MunicipalityId,
                         DistrictId = location.DistrictId,
                         SectorId = location.SectorId,
-                        UpdateDate = DateTime.UtcNow // Actualiza la fecha
-                    }).ToList() ?? new List<Location>()
+                        UpdateDate = DateTime.UtcNow 
+                    }).ToList() ?? []
                 };
 
                 var data = await _client.Update(client, id);
